@@ -19,7 +19,7 @@ Use exactly these four numbered sections. Keep concise.
 ### [KEY] · [Type] · [Status]
 
 **1. Overview**
-2 ประโยค: ใคร ทำอะไร เกิดอะไรขึ้น / ต้องการอะไร
+ไม่เกิน 2 ประโยค: ใคร ทำอะไร เกิดอะไรขึ้น / ต้องการอะไร
 
 **2. Actual ของการ์ด**
 2–4 ข้อสั้น: ระบบทำงานอย่างไรตอนนี้
@@ -42,7 +42,7 @@ Use exactly these four numbered sections. Keep concise.
 - Never present “รอ confirm”, Pending, or TBD as confirmed Expected. Mark “(รอ confirm)” or omit. Before answering, re-check every Expected item, test step and “เช็คเพิ่ม” line against Pending Items/open questions; any that depends on one gets “(รอ confirm)”.
 - Bug Actual has no cause. Put a dated latest test result in Overview or ⚠️, not Expected.
 - “⚠️ ต้องรู้ก่อน test” is mandatory when comments, AC or triage reveal scope mismatch, unresolved questions affecting Expected, AC-vs-implementation conflict, test-result/status mismatch, PRD conflict, or Summary-P-vs-Priority conflict. State facts and source briefly; max 3 lines.
-- Test flow must cover every Expected and at least one negative/permission case when relevant. No real test data, separate Preconditions, per-step Expected table, or new TC IDs. Existing TC IDs cited in Jira may be referenced. Mark test steps “(คาดว่า)” when based on inferred Expected.
+- Test flow must cover every Expected and at least one negative/permission case when relevant. No real test data, separate Preconditions, per-step Expected table, or new TC IDs. Existing TC IDs cited in Jira may be referenced. A step's pass criterion must come from Expected or Jira; otherwise mark “(คาดว่า)”. Where AC/EC allows alternatives (A or B), keep both.
 - “เช็คเพิ่ม” only covers adjacent impact supported by Jira/PRD/linked issues.
 - Any inference must carry “(คาดว่า)”. Every repo/app-to-role mapping, or which apps Dev changed, not explicit in Jira must be marked; never infer repo ownership as fact.
 - Use established product terms (Private, Wizard, 403). Never claim to have opened attachments/links unless accessed. Do not summarize from title alone.
