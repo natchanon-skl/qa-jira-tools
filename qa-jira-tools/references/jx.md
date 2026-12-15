@@ -39,8 +39,8 @@ Use exactly these four numbered sections. Keep concise.
 - Bug Actual = observed Jira symptom. Story/Task Actual = previous behavior; if none is specified, write “ฟีเจอร์ใหม่ — ไม่มีพฤติกรรมเดิมระบุไว้”.
 - If post-development comments report latest dev/test result, include one concise dated result; date only from changelog.
 - Pair Actual and Expected points in the same order. Expected has max 4 items; group related AC when needed.
-- Never present “รอ confirm”, Pending, or TBD as confirmed Expected. Mark “(รอ confirm)” or omit. Before answering, re-check every Expected item, test step and “เช็คเพิ่ม” line against Pending Items/open questions; any that depends on one gets “(รอ confirm)”.
-- Bug Actual has no cause. Put a dated latest test result in Overview or ⚠️, not Expected.
+- Never present “รอ confirm”, Pending, or TBD as confirmed Expected. Mark “(รอ confirm)” or omit. Before answering, re-check every Expected item, test step and “เช็คเพิ่ม” line against Pending Items/open questions; any that depends on one gets “(รอ confirm)”. When citing an AC range (e.g. AC-2–14), name each AC in it touched by a Pending Item and mark it.
+- Bug Actual has no cause. Put a dated latest test result as one ⚠️ line, not in Overview or Expected.
 - “⚠️ ต้องรู้ก่อน test” is mandatory when comments, AC or triage reveal scope mismatch, unresolved questions affecting Expected, AC-vs-implementation conflict, test-result/status mismatch, PRD conflict, or Summary-P-vs-Priority conflict. State facts and source briefly; max 3 lines.
 - Test flow must cover every Expected and at least one negative/permission case when relevant. No real test data, separate Preconditions, per-step Expected table, or new TC IDs. Existing TC IDs cited in Jira may be referenced. A step's pass criterion must come from Expected or Jira; otherwise mark “(คาดว่า)”. Where AC/EC allows alternatives (A or B), keep both.
 - “เช็คเพิ่ม” only covers adjacent impact supported by Jira/PRD/linked issues.
