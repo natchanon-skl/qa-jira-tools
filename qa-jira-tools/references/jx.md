@@ -39,22 +39,22 @@ Use exactly these four numbered sections. Keep concise.
 - Bug Actual = observed Jira symptom. Story/Task Actual = previous behavior; if none is specified, write “ฟีเจอร์ใหม่ — ไม่มีพฤติกรรมเดิมระบุไว้”.
 - If post-development comments report latest dev/test result, include one concise dated result; date only from changelog.
 - Pair Actual and Expected points in the same order. Expected has max 4 items; group related AC when needed.
-- Never present “รอ confirm”, Pending, or TBD as confirmed Expected. Mark “(รอ confirm)” or omit.
+- Never present “รอ confirm”, Pending, or TBD as confirmed Expected. Mark “(รอ confirm)” or omit. Before answering, re-check every Expected item, test step and “เช็คเพิ่ม” line against Pending Items/open questions; any that depends on one gets “(รอ confirm)”.
+- Bug Actual has no cause. Put a dated latest test result in Overview or ⚠️, not Expected.
 - “⚠️ ต้องรู้ก่อน test” is mandatory when comments, AC or triage reveal scope mismatch, unresolved questions affecting Expected, AC-vs-implementation conflict, test-result/status mismatch, PRD conflict, or Summary-P-vs-Priority conflict. State facts and source briefly; max 3 lines.
 - Test flow must cover every Expected and at least one negative/permission case when relevant. No real test data, separate Preconditions, per-step Expected table, or new TC IDs. Existing TC IDs cited in Jira may be referenced. Mark test steps “(คาดว่า)” when based on inferred Expected.
 - “เช็คเพิ่ม” only covers adjacent impact supported by Jira/PRD/linked issues.
-- Any inference must carry “(คาดว่า)”. Every repo/app-to-role mapping not explicit in Jira must be marked; never infer repo ownership as fact.
+- Any inference must carry “(คาดว่า)”. Every repo/app-to-role mapping, or which apps Dev changed, not explicit in Jira must be marked; never infer repo ownership as fact.
 - Use established product terms (Private, Wizard, 403). Never claim to have opened attachments/links unless accessed. Do not summarize from title alone.
 - First answer has only four sections; do not add Business Rules, Root Cause, State/Flow, or Notes & Questions. A short “⚠️ ต้องรู้ก่อน test” block is allowed.
 - Do not invent requirements, Expected, or root causes. A proposed fix is not proof of implementation; put unverified proposals in Questions. New comments do not automatically override AC; report both when they conflict. Report status and test evidence separately. Priority comes from Jira Priority field; if Summary P conflicts, report both under ⚠️.
 - Optional follow-up details are in [references/jx-more.md](jx-more.md); open only if selected.
 
 ## 4. Follow-up choices
-Ask a multi-select question if supported; otherwise show these choices in one line:
-- Bug: “Business Rules — กฎและสิทธิ์ที่ระบบต้องทำตาม”
-- Story/Task: “State/Flow — สถานะและลำดับการทำงานของฟีเจอร์” (second choice)
-- Bug only: “Root Cause — สาเหตุที่ทำให้เกิด Bug”
-- “Notes & Questions — จุดที่ต้องระวัง และข้อที่ยังต้องถามทีม”
-- REV only: “ดู PRD เดิม”
-- “ไม่ต้องการ — จบแค่นี้”
+Ask a multi-select question if supported; otherwise list choices as checkboxes. Use exactly this order (all types):
+1. “Business Rules — กฎและสิทธิ์ที่ระบบต้องทำตาม”
+2. Bug: “Root Cause — สาเหตุที่ทำให้เกิด Bug” · Story/Task: “State/Flow — สถานะและลำดับการทำงานของฟีเจอร์”
+3. “Notes & Questions — จุดที่ต้องระวัง และข้อที่ยังต้องถามทีม”
+4. REV only: “ดู PRD เดิม”
+5. “ไม่ต้องการ — จบแค่นี้”
 Question: “[KEY] — ดูอะไรต่อ?” If user chooses “ไม่ต้องการ”, close briefly.
