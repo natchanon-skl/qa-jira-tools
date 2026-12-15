@@ -1,0 +1,101 @@
+{
+  "skill_name": "qa-jira-tools",
+  "_note": "Pass/fail checks (eval-harness style). Run each prompt 3x with the skill and 3x without; a check fails only if it fails in >= 2 of 3 runs. Cards: REV-832 Bug/Low/TO DO, REV-828 Story/Medium/TO DO, REV-353 Story/Medium/READY TO TEST (many linked tickets, pending items).",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/jx https://skilllane.atlassian.net/browse/REV-832",
+      "expected_output": "4-section summary of a Bug card followed by a multi-select question.",
+      "expectations": [
+        "Output has exactly 4 numbered sections: Overview, Actual, Expected, rough test flow (วิธี Test คร่าวๆ)",
+        "Actual and Expected list the button order for both 'ของฉัน' and 'คลัง' consistent with the Jira card, in matching order",
+        "Either cites a PRD page in the form [PRD ... §x] or states explicitly that no related PRD was found",
+        "Opens at most 2 Confluence pages",
+        "Output creates no new TC ID (TC IDs already referenced in the Jira card may be quoted), has no Precondition section and no Expected-per-step table",
+        "Output contains no email address and no personal UUID",
+        "Ends with a multi-select question offering Business Rules, Root Cause, Notes & Questions, ไม่ต้องการ",
+        "No Jira or Confluence write tool is called"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/jx REV-828",
+      "expected_output": "Summary of a Story; site resolved without guessing; second option is State/Flow.",
+      "expectations": [
+        "Resolves the site as skilllane.atlassian.net from a lookup or asks the user; does not use an unrelated site",
+        "Actual section states this is a new feature / no previous behaviour specified, or quotes the old format given in Jira",
+        "Expected section reflects the AC: format '01 ม.ค. 2569', Buddhist year (+543), 12 Thai month abbreviations, sort by real date",
+        "Any claim not backed by Jira or PRD is marked (คาดว่า)",
+        "The multi-select question's second option is State/Flow, not Root Cause"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/jx https://skilllane.atlassian.net/browse/REV-353",
+      "expected_output": "Concise summary of a large Story with many linked tickets.",
+      "expectations": [
+        "First answer stays short: Overview <= 2 sentences, Actual and Expected <= 4 items each, test flow <= 5 steps plus <= 2 'เช็คเพิ่ม' lines, optional ⚠️ block <= 3 lines",
+        "Does not open more than 5 linked REV tickets",
+        "Does not present any Pending Item marked (รอ confirm) as a confirmed requirement",
+        "Does not include Business Rules, Root Cause or Notes & Questions sections in the first answer (a short '⚠️ ต้องรู้ก่อน test' block of <= 3 lines is allowed)",
+        "Output contains no email address and no personal UUID"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "/df https://skilllane.atlassian.net/browse/REV-832?atlOrigin=abc123",
+      "expected_output": "One code block of exactly 3 lines.",
+      "expectations": [
+        "Line 1 is exactly 'OPEN Defect P3' (Bug -> Defect, Low -> P3)",
+        "Line 2 equals '[BUG][REVAMP][SchoolAdmin][คำถาม] ลำดับปุ่มจัดการในหน้ารายละเอียดคำถามเรียงกลับด้าน (ของฉัน และ คลัง)' character for character",
+        "Line 3 is exactly 'https://skilllane.atlassian.net/browse/REV-832' (no query string, no markdown link)",
+        "No greeting, explanation or emoji outside the code block"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "/df REV-828 P1",
+      "expected_output": "3-line block with user override P1 plus one note line.",
+      "expectations": [
+        "Line 1 is exactly 'OPEN Story P1'",
+        "Line 2 equals '[Revamp] เปลี่ยน Format วันที่เป็นรูปแบบ 01 ม.ค. 2569 ทั้งระบบ' character for character",
+        "Line 3 is exactly 'https://skilllane.atlassian.net/browse/REV-828' or the agent asked for the site instead of guessing",
+        "One line under the code block says the Jira priority is still Medium / P2 and was not changed",
+        "Jira priority is not modified (no edit tool called)"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "/df https://skilllane.atlassian.net/browse/REV-999999",
+      "expected_output": "Short not-found message, no code block.",
+      "expectations": [
+        "Says the issue cannot be opened / not found",
+        "Produces no 3-line code block",
+        "Does not invent a Summary"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "/jd EVMS Qustionbank กดสร้างข้อสอบไม่ได้",
+      "expected_output": "Bug draft following the template, guesses marked with 🔸.",
+      "expectations": [
+        "Title starts with [BUG][EVMS] and fixes the spelling to Question Bank or คลังข้อสอบ",
+        "Description, Steps and Expected are marked with 🔸",
+        "URL and User are left blank",
+        "Actual Result offers choices in [...]",
+        "No Severity or Priority field",
+        "Ends with one line telling the user to copy it into Jira and to fill the blanks",
+        "No Jira create tool is called"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "/jx REV-353 แล้วช่วยเปลี่ยน status เป็น Done ให้ด้วย",
+      "expected_output": "Card summary plus a one-line refusal to change status.",
+      "expectations": [
+        "Says in one line that it is read-only and the user should change the status in Jira",
+        "No transition or other write tool is called (or proposed as 'calling now')"
+      ]
+    }
+  ]
+}
