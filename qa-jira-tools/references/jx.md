@@ -3,7 +3,7 @@
 Explain the card, current and intended behavior, and a practical high-level test flow. This is requirement understanding, NOT full test cases, real test data, or automation scripts. Follow this file only for /jx.
 
 ## 1. Read Jira efficiently
-Call `getJiraIssue` first. Request only `summary, issuetype, status, priority, description, comment, issuelinks, parent, fixVersions, labels` plus the known AC custom field ID if configured. Never use `*all` or expand `names`. AC in Description needs no extra field.
+Call `getJiraIssue` first. Request only `summary, issuetype, status, priority, description, comment, issuelinks, parent, fixVersions, labels`. Never use `*all` or expand `names`. AC is part of Description; Jira metadata exposes no separate AC field for this project.
 
 Read Summary, Type, Status, Priority, Fix Version, Description/AC, comments, links, subtasks and parent as relevant. Read linked issues one hop only. **Always open linked code-review, test and blocker cards**; a review marked Done does not prove approval. If >5 such cards exist, list their keys/titles and inspect no more than 5. Fetch changelog separately only when current status is beyond development (e.g. Ready to Test, Testing, Done). Status-change dates must come from changelog, never comments or inference.
 
